@@ -1,42 +1,71 @@
-# ShopNest Customer Satisfaction Survey Dashboard (Sample Data Project)
+<p align="left">
+  <img src="assets/logo.png" alt="ShopNest logo (fictional brand)" width="160" />
+</p>
 
-**Note:** This is a **Sample Data Project**. ShopNest is a fictional e-commerce brand created for portfolio demonstration. No real customer or survey data is used.
+# ShopNest Customer Satisfaction Survey & NPS Analytics (Sample Data Project)
 
-## Overview
+> **Sample Data Notice:** This is a **Sample Data Project**. ShopNest is a fictional e-commerce brand created for portfolio demonstration. No real customer or survey data is used.
 
-This Power BI report analyzes 1,200 post-purchase customer satisfaction survey responses from 2025 across three purchase channels (Online, In-store, Phone). It examines overall satisfaction, NPS-style promoter/detractor splits, delivery speed correlation, and verbatim customer comments.
+## Business Context
 
-## Key Metrics (From Sample Dataset)
+Order volume alone does not explain why customers stop buying or stop recommending a store. Post-purchase surveys connect operational performance (delivery speed, support, product quality, price value) to customer loyalty.
 
-* **Total Responses:** 1,200 (6 respondents left overall score blank, so scored cross-tabs total 1,194)
-* **Mean Overall Satisfaction:** 3.95 / 5.00 (70.4% satisfied with 4 or 5)
-* **Recommend Rate:** 69.8% | **Net Score (NPS-style):** -12.0 (28.6% Promoters, 30.8% Passives, 40.6% Detractors)
-* **Delivery Gap:** In-store delivery mean is 3.91 vs 3.46 for Online (+0.45 pts gap)
-* **Delivery-Satisfaction Correlation:** `r = 0.56`
+This 3-page Power BI report analyzes 1,200 post-purchase survey responses collected in 2025 across three purchase channels: Online, In-store, and Phone.
 
-## What Was Built
+## Headline Numbers (2025 Survey, n = 1,200)
 
-* **Missing-Value Handling:** Treated blank ratings as missing rather than zero in DAX averages and cross-tab totals, with an explicit note explaining why scored totals equal 1,194 out of 1,200 responses.
-* **Statistical & Channel Analysis:** Compared 5 rating dimensions across channels, mapped overall satisfaction against delivery speed scores (rising from 2.36 at delivery score 1 to 4.62 at delivery score 5), and segmented channel mix by age group.
-* **3-Page Report:**
-  1. `Satisfaction and NPS`: Score distribution (1-5), NPS-style donut split, monthly mean satisfaction trend, and recommend % by overall score.
-  2. `Channel and Delivery`: Channel dimension comparison, delivery speed correlation chart, regional delivery vs satisfaction bars, and channel x satisfaction cross-tab.
-  3. `Segments and Feedback`: Purchase channel mix by age group (younger customers skew online), mean satisfaction by age group, and a verbatim customer feedback explorer.
+| Metric | Value | Notes |
+|---|---|---|
+| Total Responses | 1,200 | 6 responses left overall score blank (scored cross-tabs total 1,194) |
+| Mean Overall Satisfaction | 3.95 / 5.00 | 70.4% satisfied (scores 4 or 5) |
+| Would Recommend % | 69.8% | Ranges from 9.1% (score 2) to 95.5% (score 5) |
+| Net Score (NPS-Style) | -12.0 | 28.6% Promoters (342), 30.8% Passives (369), 40.6% Detractors (486) |
+| Delivery Speed Gap | +0.45 pts | In-store delivery mean (3.91) vs Online delivery mean (3.46) |
+| Delivery-Satisfaction Correlation | `r = 0.56` | Mean satisfaction rises from 2.36 (delivery 1) to 4.62 (delivery 5) |
 
-## Dashboard Screenshots
+## Data Modeling & Statistical Notes
+
+* **Missing-Value Handling:** Blank ratings in `survey_responses.csv` are treated as missing (`BLANK`), not zero. An explicit footnote on Page 2 documents why the `Channel x Overall Satisfaction` cross-tab totals 1,194 out of 1,200 rows.
+* **Multi-Dimension Channel Comparison:** Compares Overall Satisfaction, Product Quality, Delivery Speed, Support, and Price Value across In-store, Phone, and Online channels.
+* **Custom Brand Theme:** Styled with `assets/shopnest-powerbi-theme.json` (indigo `#2B3A8F`, coral `#FF6B4A`, violet `#7C5CBF`).
+
+## Key Findings
+
+1. **Delivery Speed Drives Overall Satisfaction (`r = 0.56`):** Customers who rate delivery speed 1/5 average 2.36 overall satisfaction, while those rating delivery 5/5 average 4.62.
+2. **Online Delivery Trails In-Store:** Online respondents rate delivery speed 3.46 vs 3.91 for In-store (`+0.45 pts` gap, `p < 0.001`).
+3. **Age Group Channel Preference:** Younger shoppers (18–24 and 25–34) heavily prefer Online shopping, while older groups (45–54 and 55+) split more evenly between In-store and Online.
+
+## Report Pages
 
 ### 1. Satisfaction and NPS
+Shows the 1–5 overall score distribution, NPS-style Promoter/Passive/Detractor split, monthly mean satisfaction trend across 2025, and recommend % by overall score.
+
 ![Satisfaction and NPS](screenshots/01-satisfaction-and-nps.png)
 
 ### 2. Channel and Delivery
+Compares mean ratings across all 5 survey dimensions by channel, plots overall satisfaction by delivery speed score (`r = 0.56`), compares regional satisfaction vs delivery, and presents the channel x satisfaction cross-tab.
+
 ![Channel and Delivery](screenshots/02-channel-and-delivery.png)
 
 ### 3. Segments and Feedback
+Breaks down purchase channel mix and mean satisfaction by age group, paired with a verbatim customer feedback explorer table.
+
 ![Segments and Feedback](screenshots/03-segments-and-feedback.png)
 
-## Repository Contents
+## How to Open & Explore
 
-* `pbix/ShopNestSurvey.pbix`: Full Power BI Desktop file
-* `pdf/ShopNestSurvey.pdf`: Exported 3-page PDF report
-* `screenshots/`: Power BI Desktop window captures for all 3 pages
-* `dataset/`: Survey CSV data (`survey_responses.csv`) and variable definitions (`codebook.md`)
+1. Download `pbix/ShopNestSurvey.pbix` and open it in **Power BI Desktop**.
+2. Inspect `dataset/survey_responses.csv` and `dataset/codebook.md` for variable definitions.
+3. Open `pdf/ShopNestSurvey.pdf` for a static 3-page export.
+
+## Repository Structure
+
+```text
+shopnest-survey-satisfaction-powerbi/
+├── assets/          # Brand logos (PNG/SVG) and Power BI theme JSON
+├── dataset/         # survey_responses.csv, codebook.md
+├── pbix/            # ShopNestSurvey.pbix
+├── pdf/             # ShopNestSurvey.pdf (3-page export)
+├── screenshots/     # Power BI Desktop window captures (3 pages)
+└── README.md
+```
